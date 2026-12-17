@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use AutoSpecReduction in your research, please cite the software version used for your analysis."
+type: software
+title: "AutoSpecReduction: Interactive long-slit spectral reduction for LJT/YFOSC"
+authors:
+  - name: "AstroCabbage"
+version: "1.0.0"
+repository-code: "https://github.com/AstroCabbage/AutoSpecReduction"
+url: "https://github.com/AstroCabbage/AutoSpecReduction"
+keywords:
+  - astronomy
+  - spectroscopy
+  - spectral reduction
+  - YFOSC

@@ -3,8 +3,13 @@ message: "If you use AutoSpecReduction in your research, please cite the softwar
 type: software
 title: "AutoSpecReduction: Interactive long-slit spectral reduction for LJT/YFOSC"
 authors:
-  - name: "AstroCabbage"
-version: "1.0.0"
+  - family-names: "Luo"
+    given-names: "Xinjie"
+    affiliation: "Yunnan Observatories, Chinese Academy of Sciences, Kunming 650216, China"
+    orcid: "https://orcid.org/0009-0004-9695-3371"
+  - family-names: "Li"
+    given-names: "Luhan"
+version: "1.0.1"
 repository-code: "https://github.com/AstroCabbage/AutoSpecReduction"
 url: "https://github.com/AstroCabbage/AutoSpecReduction"
 keywords:

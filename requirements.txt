@@ -1,0 +1,12 @@
+numpy
+scipy
+bottleneck
+astropy
+ccdproc
+specreduce==1.9.0
+astroscrappy
+PyQt5
+matplotlib
+requests
+beautifulsoup4
+urllib3

@@ -4,6 +4,12 @@
 
 [中文指南](#中文指南) · [English guide](#english-guide) · [服务器接口 / Archive format](#archive-format)
 
+## Citation
+
+使用本软件发表研究成果时，请注明实际使用的版本。在 [GitHub 项目主页](https://github.com/AstroCabbage/AutoSpecReduction) 点击 **Cite this repository** 可导出 APA 或 BibTeX 引用。引用旧版时，请核对版本号。
+
+Please cite **Xinjie Luo and Luhan Li**, *AutoSpecReduction: Interactive long-slit spectral reduction for LJT/YFOSC*. Use **Cite this repository** on GitHub to export APA or BibTeX and check that the version matches the one you used. See [CITATION.cff](CITATION.cff) for author details.
+
 ## 中文指南
 
 程序可以匹配科学目标、标准星和定标帧，引导你完成光谱抽取、波长定标与流量定标。图形界面使用中文。
@@ -25,17 +31,20 @@
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m zipfile -e specstand.zip .
 python AutoSpecReduction_public.py --help
 ```
 
-重新打开终端后，进入项目目录并再次运行 `source .venv/bin/activate`。随附的 `specstand/` 包含 94 张标准星参考表和丽江消光曲线。请保留目录结构。原始观测数据需自行提供。
+首次使用前，请在项目根目录解压 `specstand.zip`（上面的命令已包含这一步）。确认 `specstand/LJextinct.dat` 和 `specstand/feige98.dat` 存在，避免多套一层 `specstand/`。如已自行调整定标表，请先备份。重新打开终端后，进入项目目录并再次运行 `source .venv/bin/activate`。
 
 ```text
 AutoSpecReduction/
 ├── AutoSpecReduction_public.py
+├── CITATION.cff
 ├── example_offline.py
 ├── requirements.txt
 ├── README.md
+├── specstand.zip
 └── specstand/
     ├── LJextinct.dat
     ├── feige98.dat
@@ -62,6 +71,13 @@ Matched 5 synthetic FITS frames, feige98.dat and LJextinct.dat
 示例在临时目录生成目标、标准星、偏置、平场和灯谱各一帧，检查 FITS 头识别、文件匹配和定标表读取。图像像素均为零，测试不涉及光谱抽取或定标精度。退出时自动清理临时文件，保留现有下载缓存。
 
 ### 本地处理
+
+试用真实数据时，可从 [v1.0.0 Release](https://github.com/AstroCabbage/AutoSpecReduction/releases/tag/v1.0.0) 的 **Assets** 下载 `test_data.zip`。将压缩包放到项目根目录，首次解压后运行下面的命令。示例包含 18 帧 G3 数据，处理过程中需要在图形界面确认参数。
+
+```sh
+python -m zipfile -e test_data.zip .
+python AutoSpecReduction_public.py --local ./test_data
+```
 
 把科学目标、标准星、偏置帧、平场和对应的 He/Ne 灯谱放在同一目录的第一层。选择原始二维 FITS，避免混入处理过的一维光谱。将示例路径换成实际目录。
 
@@ -142,7 +158,7 @@ AutoSpecReduction matches LJT / YFOSC science frames with standards and calibrat
 
 Use 64-bit Python 3.11 on a macOS or Linux desktop. Online downloads require Unix file locking via `fcntl`. From the project directory, run the [installation commands](#安装和准备). Reactivate the environment with `source .venv/bin/activate` in each new terminal.
 
-Keep the 94 bundled standard-star tables and the Lijiang extinction curve `LJextinct.dat` in `specstand/` beside the script. Even a download preview needs the standard-star tables. Supply your own raw observations. The built-in He/Ne list can be extended with a whitespace-separated `G3_HeNe.txt` in Å beside the script.
+The installation commands extract `specstand.zip` with `python -m zipfile -e specstand.zip .` in the project root. Back up any custom tables before extracting again. Check that `specstand/LJextinct.dat` and `specstand/feige98.dat` exist directly inside the folder. The archive contains 94 standard-star tables and the Lijiang extinction curve. Even a download preview needs the standard-star tables. The built-in He/Ne list can be extended with a whitespace-separated `G3_HeNe.txt` in Å beside the script.
 
 ### Offline example
 
@@ -151,6 +167,8 @@ Run `python example_offline.py` from the project directory. Look for `PASS  Demo
 The example creates five temporary, zero-filled FITS images for the science target, standard, bias, flat and arc. It checks header parsing, frame selection and reference tables. It skips spectral extraction and calibration accuracy checks. Temporary files are removed automatically and the download cache is untouched.
 
 ### Local data
+
+To try the interactive workflow with 18 G3 frames, download `test_data.zip` from the [v1.0.0 release assets](https://github.com/AstroCabbage/AutoSpecReduction/releases/tag/v1.0.0). In the project directory, run `python -m zipfile -e test_data.zip .` followed by `python AutoSpecReduction_public.py --local ./test_data`.
 
 For SFTP, browser-only sign-in, a JSON API or a shared drive, first make the raw files available locally. Put the 2D science exposures, standard, biases, flats and corresponding He/Ne arcs directly in one folder. Replace the example path below.
 

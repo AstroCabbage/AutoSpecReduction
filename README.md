@@ -1,5 +1,7 @@
 # AutoSpecReduction
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25324073.svg)](https://doi.org/10.5281/zenodo.25324073)
+
 **LJT / YFOSC 长缝光谱交互式处理** · Interactive long-slit spectroscopy for LJT / YFOSC
 
 [中文指南](#中文指南) · [English guide](#english-guide) · [服务器接口 / Archive format](#archive-format)

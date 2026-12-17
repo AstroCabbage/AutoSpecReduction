@@ -10,7 +10,7 @@ authors:
   - family-names: "Li"
     given-names: "Luhan"
 version: "1.0.1"
-doi: "10.5281/zenodo.25324073"
+doi: "10.5281/zenodo.25324072"
 date-released: "2026-12-17"
 repository-code: "https://github.com/AstroCabbage/AutoSpecReduction"
 url: "https://github.com/AstroCabbage/AutoSpecReduction"
